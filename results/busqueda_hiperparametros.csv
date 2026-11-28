@@ -1,0 +1,19 @@
+modelo,n_estimators,regla,macro_f1_val,balance_probabilities,C,class_weight
+TabPFN-R,4.0,media,0.6053079967772811,,,
+TabPFN-R,4.0,mediana,0.6125288459968232,,,
+TabPFN-R,4.0,prob-max,0.6147930590027662,,,
+TabPFN-C,4.0,,0.6202519718263396,False,,
+TabPFN-C,4.0,,0.6319821768647097,True,,
+TabPFN-R,8.0,media,0.6064622452171217,,,
+TabPFN-R,8.0,mediana,0.6090292694058075,,,
+TabPFN-R,8.0,prob-max,0.6110020745108594,,,
+TabPFN-C,8.0,,0.6216468552783524,False,,
+TabPFN-C,8.0,,0.629795096074998,True,,
+Reg. logística,,,0.586712664238355,,0.01,None
+Reg. logística,,,0.6046801398669935,,0.01,balanced
+Reg. logística,,,0.6002956933754068,,0.1,None
+Reg. logística,,,0.6057729703793767,,0.1,balanced
+Reg. logística,,,0.5993379053473133,,1.0,None
+Reg. logística,,,0.6058798996239309,,1.0,balanced
+Reg. logística,,,0.6009226027353777,,10.0,None
+Reg. logística,,,0.6064721580788734,,10.0,balanced

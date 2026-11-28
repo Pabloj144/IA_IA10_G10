@@ -1,0 +1,186 @@
+{
+  "info": {
+    "device": "cuda",
+    "n_total": 30620,
+    "n_train": 20547,
+    "n_val": 2516,
+    "n_test": 7557,
+    "features": [
+      "estacion_id",
+      "pm25_lag1",
+      "pm25_lag2",
+      "pm25_lag3",
+      "pm25_lag7",
+      "pm25_media7",
+      "pm25_max7",
+      "pm25_std7",
+      "pm25_media30",
+      "no2_lag1",
+      "co_lag1",
+      "so2_lag1",
+      "mes",
+      "dia_semana",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "balance": {
+      "train": [
+        5898,
+        10685,
+        3964
+      ],
+      "val": [
+        1139,
+        1176,
+        201
+      ],
+      "test": [
+        2732,
+        3618,
+        1207
+      ]
+    }
+  },
+  "mejores_hiperparametros": {
+    "TabPFN-R": {
+      "modelo": "TabPFN-R",
+      "n_estimators": 4.0,
+      "regla": "prob-max",
+      "macro_f1_val": 0.6147930590027662,
+      "balance_probabilities": NaN,
+      "C": NaN,
+      "class_weight": NaN
+    },
+    "TabPFN-C": {
+      "modelo": "TabPFN-C",
+      "n_estimators": 4.0,
+      "regla": NaN,
+      "macro_f1_val": 0.6319821768647097,
+      "balance_probabilities": true,
+      "C": NaN,
+      "class_weight": NaN
+    },
+    "Reg. logística": {
+      "modelo": "Reg. logística",
+      "n_estimators": NaN,
+      "regla": NaN,
+      "macro_f1_val": 0.6064721580788734,
+      "balance_probabilities": NaN,
+      "C": 10.0,
+      "class_weight": "balanced"
+    }
+  },
+  "matrices_confusion": {
+    "TabPFN-R (umbrales)": [
+      [
+        2013,
+        712,
+        7
+      ],
+      [
+        395,
+        3074,
+        149
+      ],
+      [
+        21,
+        622,
+        564
+      ]
+    ],
+    "TabPFN-C (directa)": [
+      [
+        2260,
+        445,
+        27
+      ],
+      [
+        683,
+        2342,
+        593
+      ],
+      [
+        27,
+        275,
+        905
+      ]
+    ],
+    "Reg. logística": [
+      [
+        2361,
+        352,
+        19
+      ],
+      [
+        916,
+        2254,
+        448
+      ],
+      [
+        35,
+        366,
+        806
+      ]
+    ],
+    "Persistencia (sin IA)": [
+      [
+        2149,
+        551,
+        32
+      ],
+      [
+        563,
+        2654,
+        401
+      ],
+      [
+        18,
+        421,
+        768
+      ]
+    ]
+  },
+  "ic95_macro_f1": {
+    "TabPFN-R (umbrales)": [
+      0.6977562470826283,
+      0.7212312343036905
+    ],
+    "TabPFN-C (directa)": [
+      0.7081969814104087,
+      0.7287955580475015
+    ],
+    "Reg. logística": [
+      0.6943883737217335,
+      0.7162649303709377
+    ],
+    "Persistencia (sin IA)": [
+      0.7077764327768679,
+      0.7303678488388873
+    ],
+    "diff_R_minus_C": [
+      -0.01982199909532213,
+      -0.008408641340776743,
+      0.0030220513797366974
+    ]
+  },
+  "excedencias_norma_50": {
+    "TabPFN-R (umbrales)": {
+      "n_excedencias": 19,
+      "detectadas_como_Alto": 9,
+      "media_predicha_>50": 0
+    },
+    "TabPFN-C (directa)": {
+      "n_excedencias": 19,
+      "detectadas_como_Alto": 11
+    },
+    "Reg. logística": {
+      "n_excedencias": 19,
+      "detectadas_como_Alto": 14
+    },
+    "Persistencia (sin IA)": {
+      "n_excedencias": 19,
+      "detectadas_como_Alto": 14
+    }
+  },
+  "tiempo_total_s": 2027.7
+}

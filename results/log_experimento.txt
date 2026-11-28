@@ -1,0 +1,77 @@
+            modelo  n_estimators     regla  macro_f1_val balance_probabilities      C class_weight
+0         TabPFN-R           4.0     media        0.6053                   NaN    NaN          NaN
+1         TabPFN-R           4.0   mediana        0.6125                   NaN    NaN          NaN
+2         TabPFN-R           4.0  prob-max        0.6148                   NaN    NaN          NaN
+3         TabPFN-C           4.0       NaN        0.6203                 False    NaN          NaN
+4         TabPFN-C           4.0       NaN        0.6320                  True    NaN          NaN
+5         TabPFN-R           8.0     media        0.6065                   NaN    NaN          NaN
+6         TabPFN-R           8.0   mediana        0.6090                   NaN    NaN          NaN
+7         TabPFN-R           8.0  prob-max        0.6110                   NaN    NaN          NaN
+8         TabPFN-C           8.0       NaN        0.6216                 False    NaN          NaN
+9         TabPFN-C           8.0       NaN        0.6298                  True    NaN          NaN
+10  Reg. logística           NaN       NaN        0.5867                   NaN   0.01         None
+11  Reg. logística           NaN       NaN        0.6047                   NaN   0.01     balanced
+12  Reg. logística           NaN       NaN        0.6003                   NaN   0.10         None
+13  Reg. logística           NaN       NaN        0.6058                   NaN   0.10     balanced
+14  Reg. logística           NaN       NaN        0.5993                   NaN   1.00         None
+15  Reg. logística           NaN       NaN        0.6059                   NaN   1.00     balanced
+16  Reg. logística           NaN       NaN        0.6009                   NaN  10.00         None
+17  Reg. logística           NaN       NaN        0.6065                   NaN  10.00     balanced
+semilla 0 lista (792 s)
+semilla 1 lista (1099 s)
+semilla 2 lista (1407 s)
+semilla 3 lista (1716 s)
+semilla 4 lista (2022 s)
+  summary = num.mean().round(4).join(num.std().round(4), rsuffix="_sd")
+                       accuracy  accuracy_sd  macro_f1  macro_f1_sd  R_Alto  R_Alto_sd   brier     ece
+modelo                                                                                                
+TabPFN-R (umbrales)      0.7493       0.0029    0.7107       0.0059  0.4567     0.0216  0.3503  0.0267
+TabPFN-C (directa)       0.7280       0.0053    0.7181       0.0050  0.7390     0.0144  0.3766  0.0524
+Reg. logística           0.7131       0.0040    0.7019       0.0037  0.6777     0.0209  0.3956  0.0541
+Persistencia (sin IA)    0.7372          NaN    0.7192          NaN  0.6363        NaN     NaN     NaN
+Clase mayoritaria        0.4788          NaN    0.2158          NaN  0.0000        NaN     NaN     NaN
+{
+ "ic95": {
+  "TabPFN-R (umbrales)": [
+   0.6977562470826283,
+   0.7212312343036905
+  ],
+  "TabPFN-C (directa)": [
+   0.7081969814104087,
+   0.7287955580475015
+  ],
+  "Reg. logística": [
+   0.6943883737217335,
+   0.7162649303709377
+  ],
+  "Persistencia (sin IA)": [
+   0.7077764327768679,
+   0.7303678488388873
+  ],
+  "diff_R_minus_C": [
+   -0.01982199909532213,
+   -0.008408641340776743,
+   0.0030220513797366974
+  ]
+ },
+ "excedencias": {
+  "TabPFN-R (umbrales)": {
+   "n_excedencias": 19,
+   "detectadas_como_Alto": 9,
+   "media_predicha_>50": 0
+  },
+  "TabPFN-C (directa)": {
+   "n_excedencias": 19,
+   "detectadas_como_Alto": 11
+  },
+  "Reg. logística": {
+   "n_excedencias": 19,
+   "detectadas_como_Alto": 14
+  },
+  "Persistencia (sin IA)": {
+   "n_excedencias": 19,
+   "detectadas_como_Alto": 14
+  }
+ }
+}
+Tiempo total: 2028 s
