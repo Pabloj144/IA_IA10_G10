@@ -106,18 +106,19 @@ with st.sidebar:
     strat_name = st.selectbox("Estrategia", list(STRATS))
     kind = STRATS[strat_name]
     source = "Entrenar ahora"
-    n_est, rule, balance, C, n_train, seed = 8, "media", False, 1.0, M.MAX_TRAIN, 0
+    n_est, rule, balance, C, n_train, seed = 4, "prob-max", True, 10.0, M.MAX_TRAIN, 0
     if kind in "RCL":
         source = st.radio("Origen", ["Cargar modelo guardado (semilla 0)", "Entrenar ahora"])
     if source == "Entrenar ahora" and kind in "RCL":
+        st.caption("Valores por defecto = los elegidos por la búsqueda en malla (validación 2016).")
         if kind in "RC":
-            n_est = st.select_slider("n_estimators (ensamble TabPFN)", [1, 2, 4, 8, 16], 8)
+            n_est = st.select_slider("n_estimators (ensamble TabPFN)", [1, 2, 4, 8, 16], 4)
         if kind == "R":
-            rule = st.selectbox("Regla de decisión", ["media", "mediana", "prob-max"])
+            rule = st.selectbox("Regla de decisión", ["prob-max", "media", "mediana"])
         if kind == "C":
-            balance = st.checkbox("balance_probabilities", False)
+            balance = st.checkbox("balance_probabilities", True)
         if kind == "L":
-            C = st.select_slider("C (regularización)", [0.01, 0.1, 1.0, 10.0], 1.0)
+            C = st.select_slider("C (regularización)", [0.01, 0.1, 1.0, 10.0], 10.0)
         n_train = st.slider("Filas de entrenamiento (submuestra estratificada)", 1000, M.MAX_TRAIN,
                             M.MAX_TRAIN, 1000)
         seed = st.number_input("Semilla", 0, 99, 0)
