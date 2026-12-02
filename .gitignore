@@ -10,3 +10,9 @@ paper/*.synctex.gz
 *.zip
 results/streamlit.log
 .claude/
+video/clips_raw/
+video/clips/
+video/*.mp4
+video/escenas/
+video/*.log
+video/log_grabacion*.txt

@@ -169,47 +169,54 @@ with tab_e:
     else:
         key = (kind, source, n_est, rule, balance, C, n_train, int(seed),
                up.name if up is not None else "test", len(data))
-        out = predict_cached(key, model, kind, data)
-        y = data["clase"].to_numpy().astype(int)
-        m = metrics(y, out["pred"], out["proba"] if kind != "P" else None)
-        base = metrics(y, M.persistence(data))
-        k1, k2, k3, k4 = st.columns(4)
-        k1.metric("Exactitud", f"{m['accuracy']:.3f}", f"{m['accuracy'] - base['accuracy']:+.3f} vs persistencia")
-        k2.metric("F1-macro", f"{m['macro_f1']:.3f}", f"{m['macro_f1'] - base['macro_f1']:+.3f} vs persistencia")
-        k3.metric("Recall «Alto»", f"{m['R_Alto']:.3f}", f"{m['R_Alto'] - base['R_Alto']:+.3f} vs persistencia")
-        k4.metric("Precisión «Alto»", f"{m['P_Alto']:.3f}", f"{m['P_Alto'] - base['P_Alto']:+.3f} vs persistencia")
-        left, right = st.columns([1, 1])
-        with left:
-            norm = st.toggle("Normalizar por fila (%)", True)
-            fig, cm = cm_figure(y, out["pred"], norm)
-            st.plotly_chart(fig, use_container_width=True)
-            fn = cm[2, :2].sum()
-            fp = cm[:2, 2].sum()
-            st.markdown(f"- **Falsos negativos de «Alto»** (días de riesgo no alertados): **{fn}**\n"
-                        f"- **Falsos positivos de «Alto»** (falsas alarmas): **{fp}**\n"
-                        "- En salud pública un FN es más costoso: la población sensible no recibe aviso.")
-        with right:
-            rep = pd.DataFrame({c: [m[f"P_{c}"], m[f"R_{c}"], m[f"F1_{c}"]] for c in CLASSES},
-                               index=["Precisión", "Recall", "F1"]).T
-            st.dataframe(rep.style.format("{:.3f}"), use_container_width=True)
-            if kind != "P":
-                st.markdown(f"Calibración: Brier = **{m['brier']:.3f}**, ECE = **{m['ece']:.3f}**, "
-                            f"log-loss = **{m['log_loss']:.3f}**")
-            if kind == "R":
-                est = st.selectbox("Estación", sorted(data["estacion"].unique()))
-                mk = (data["estacion"] == est).to_numpy()
-                g = go.Figure()
-                g.add_scatter(x=data["fecha"][mk], y=data["pm25"][mk], name="Observado", line=dict(width=1))
-                g.add_scatter(x=data["fecha"][mk], y=out["mean"][mk], name="TabPFN-R", line=dict(width=1))
-                for t in THRESHOLDS:
-                    g.add_hline(y=t, line_dash="dot", line_color="red")
-                g.update_layout(height=300, yaxis_title="PM2.5 (µg/m³)", margin=dict(t=10, b=10))
-                st.plotly_chart(g, use_container_width=True)
-        res = data[["fecha", "estacion"]].copy()
-        res["real"] = [CLASSES[i] for i in y]
-        res["predicho"] = [CLASSES[i] for i in out["pred"]]
-        st.download_button("Descargar predicciones (CSV)", res.to_csv(index=False).encode("utf-8"),
-                           "predicciones.csv", "text/csv")
+        if st.button("▶ Ejecutar el modelo sobre estos datos", type="primary"):
+            st.session_state["eval_key"] = key
+        if st.session_state.get("eval_key") != key:
+            st.info(f"Modelo listo. Pulse el botón para predecir {len(data):,} filas y calcular "
+                    "las métricas y la matriz de confusión.")
+        else:
+            out = predict_cached(key, model, kind, data)
+            y = data["clase"].to_numpy().astype(int)
+            m = metrics(y, out["pred"], out["proba"] if kind != "P" else None)
+            base = metrics(y, M.persistence(data))
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("Exactitud", f"{m['accuracy']:.3f}", f"{m['accuracy'] - base['accuracy']:+.3f} vs persistencia")
+            k2.metric("F1-macro", f"{m['macro_f1']:.3f}", f"{m['macro_f1'] - base['macro_f1']:+.3f} vs persistencia")
+            k3.metric("Recall «Alto»", f"{m['R_Alto']:.3f}", f"{m['R_Alto'] - base['R_Alto']:+.3f} vs persistencia")
+            k4.metric("Precisión «Alto»", f"{m['P_Alto']:.3f}", f"{m['P_Alto'] - base['P_Alto']:+.3f} vs persistencia")
+            left, right = st.columns([1, 1])
+            with left:
+                norm = st.toggle("Normalizar por fila (%)", True)
+                fig, cm = cm_figure(y, out["pred"], norm)
+                st.plotly_chart(fig, use_container_width=True)
+                fn = cm[2, :2].sum()
+                fp = cm[:2, 2].sum()
+                st.markdown(f"- **Falsos negativos de «Alto»** (días de riesgo no alertados): **{fn}**\n"
+                            f"- **Falsos positivos de «Alto»** (falsas alarmas): **{fp}**\n"
+                            "- En salud pública un FN es más costoso: la población sensible no recibe aviso.")
+            with right:
+                rep = pd.DataFrame({c: [m[f"P_{c}"], m[f"R_{c}"], m[f"F1_{c}"]] for c in CLASSES},
+                                   index=["Precisión", "Recall", "F1"]).T
+                st.dataframe(rep.style.format("{:.3f}"), use_container_width=True)
+                if kind != "P":
+                    st.markdown(f"Calibración: Brier = **{m['brier']:.3f}**, ECE = **{m['ece']:.3f}**, "
+                                f"log-loss = **{m['log_loss']:.3f}**")
+                if kind == "R":
+                    est = st.selectbox("Estación", sorted(data["estacion"].unique()))
+                    mk = (data["estacion"] == est).to_numpy()
+                    g = go.Figure()
+                    g.add_scatter(x=data["fecha"][mk], y=data["pm25"][mk], name="Observado", line=dict(width=1))
+                    g.add_scatter(x=data["fecha"][mk], y=out["mean"][mk], name="TabPFN-R", line=dict(width=1))
+                    for t in THRESHOLDS:
+                        g.add_hline(y=t, line_dash="dot", line_color="red")
+                    g.update_layout(height=300, yaxis_title="PM2.5 (µg/m³)", margin=dict(t=10, b=10))
+                    st.plotly_chart(g, use_container_width=True)
+            res = data[["fecha", "estacion"]].copy()
+            res["real"] = [CLASSES[i] for i in y]
+            res["predicho"] = [CLASSES[i] for i in out["pred"]]
+            st.download_button("Descargar predicciones (CSV)", res.to_csv(index=False).encode("utf-8"),
+                               "predicciones.csv", "text/csv")
+
 
 with tab_p:
     st.markdown("Ingrese las mediciones **de hoy y días anteriores** para pronosticar el nivel de **mañana**.")
