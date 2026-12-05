@@ -130,7 +130,8 @@ with st.sidebar:
                          device() == "cpu")
     if device() == "cpu" and kind in "RC":
         st.warning("Este equipo no tiene GPU NVIDIA: TabPFN funciona en CPU, pero es mucho más lento "
-                   "(predecir un caso nuevo puede tardar unos minutos y evaluar muchas filas, bastante más). "
+                   "(en un procesador de 16 hilos, predecir un caso nuevo tarda unos 3 minutos y "
+                   "evaluar la muestra de 1 000 filas, bastante más). "
                    "La regresión logística y la persistencia responden al instante.")
 
 df = load_dataset()

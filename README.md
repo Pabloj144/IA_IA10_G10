@@ -51,7 +51,9 @@ video/               guion y subtítulos del video
 3. Doble clic en **`ejecutar_interfaz.bat`**. Se abre la interfaz en http://localhost:8501.
 
 La interfaz carga el modelo ya entrenado (`models/modelos_semilla0.joblib`), así que no hace falta volver
-a correr el experimento para probarla. El modelo funciona con GPU o sin ella.
+a correr el experimento para probarla. Funciona con GPU o sin ella. Con GPU NVIDIA cada predicción tarda
+segundos; solo con CPU, TabPFN tarda unos 3 minutos por predicción (medido en un procesador de 16 hilos),
+mientras que la regresión logística y la persistencia responden al instante.
 
 ## Cómo reproducir paso a paso (Windows, Python 3.12)
 
