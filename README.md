@@ -20,13 +20,15 @@ umbrales de la OMS 2021) en 12 estaciones de Quito y Cuenca, comparando:
 | TabPFN-R (umbrales) | 0.749 | 0.711 | 0.457 | 0.802 | **0.350** |
 | TabPFN-C (directa) | 0.728 | 0.718 | **0.739** | 0.604 | 0.377 |
 | Regresión logística | 0.713 | 0.702 | 0.678 | 0.629 | 0.396 |
-| Persistencia (sin IA) | 0.737 | 0.719 | 0.636 | 0.640 | – |
+| Persistencia (sin IA) | 0.737 | 0.719 | 0.636 | 0.639 | – |
 
 Tablas completas en `results/`, figuras en `paper/figs/` y el artículo en `paper/IA_IA10_G10.pdf`.
 
 ## Estructura
 
 ```
+instalar.bat         instala el entorno (.venv) con un doble clic
+ejecutar_interfaz.bat abre la interfaz
 data/raw/            CSV originales del MAATE (Portal de Datos Abiertos del Ecuador)
 data/processed/      dataset.csv (features + etiqueta) y prueba_2017_2018.csv
 src/thresholds.py    umbrales oficiales y clases
@@ -41,12 +43,23 @@ paper/               artículo LNCS (LaTeX), referencias y figuras
 video/               guion y subtítulos del video
 ```
 
-## Cómo reproducir (Windows, Python 3.12)
+## Inicio rápido (Windows)
+
+1. Instale **Python 3.12** desde https://www.python.org/downloads/ (marque *Add python.exe to PATH*).
+2. Doble clic en **`instalar.bat`**. Crea `.venv` e instala todo; detecta solo si hay GPU NVIDIA
+   (PyTorch con CUDA) o no (PyTorch para CPU). Requiere Internet y unos 3 GB de espacio.
+3. Doble clic en **`ejecutar_interfaz.bat`**. Se abre la interfaz en http://localhost:8501.
+
+La interfaz carga el modelo ya entrenado (`models/modelos_semilla0.joblib`), así que no hace falta volver
+a correr el experimento para probarla. El modelo funciona con GPU o sin ella.
+
+## Cómo reproducir paso a paso (Windows, Python 3.12)
 
 ```powershell
 # 1. Entorno
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128   # GPU NVIDIA
+# (sin GPU: --index-url https://download.pytorch.org/whl/cpu)
 .venv\Scripts\python -m pip install -r requirements.txt
 
 # 2. Datos (los CSV ya están en data/raw; enlaces oficiales abajo)

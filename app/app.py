@@ -55,7 +55,7 @@ def train(kind, n_est, rule, balance, n_train, seed, C):
 @st.cache_resource
 def load_saved():
     p = ROOT / "models" / "modelos_semilla0.joblib"
-    return joblib.load(p) if p.exists() else None
+    return M.load_models(p) if p.exists() else None
 
 
 def predict(kind, model, df, progress=False):
@@ -126,7 +126,12 @@ with st.sidebar:
     st.header("2. Datos a evaluar")
     up = st.file_uploader("CSV con las columnas del dataset procesado (opcional)", type="csv")
     st.caption("Si no se sube nada se usa el conjunto de prueba 2017–2018 (MAATE).")
-    sample = st.checkbox("Evaluar solo una muestra de 1 000 filas (más rápido para la demo)", False)
+    sample = st.checkbox("Evaluar solo una muestra de 1 000 filas (más rápido para la demo)",
+                         device() == "cpu")
+    if device() == "cpu" and kind in "RC":
+        st.warning("Este equipo no tiene GPU NVIDIA: TabPFN funciona en CPU, pero es mucho más lento "
+                   "(predecir un caso nuevo puede tardar unos minutos y evaluar muchas filas, bastante más). "
+                   "La regresión logística y la persistencia responden al instante.")
 
 df = load_dataset()
 _, _, test = M.split(df)

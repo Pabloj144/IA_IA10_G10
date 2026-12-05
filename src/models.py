@@ -49,6 +49,33 @@ def subsample(df: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
     return df.loc[np.concatenate(idx)].sort_values("fecha")
 
 
+def load_models(path):
+    """Carga los modelos guardados en cualquier equipo.
+
+    Se entrenaron en GPU; si el equipo no tiene CUDA, los tensores se pasan a CPU
+    y los modelos TabPFN se configuran para predecir en CPU.
+    """
+    import io
+    import joblib
+    import torch
+    import torch.storage
+    if torch.cuda.is_available():
+        return joblib.load(path)
+    original = torch.storage._load_from_bytes
+    torch.storage._load_from_bytes = lambda b: torch.load(io.BytesIO(b), weights_only=False,
+                                                          map_location="cpu")
+    try:
+        saved = joblib.load(path)
+    finally:
+        torch.storage._load_from_bytes = original
+    for obj in saved.values():
+        if hasattr(obj, "m") and hasattr(obj, "device"):
+            obj.device = "cpu"
+            obj.m.set_params(device="cpu")
+            obj.m.to("cpu")
+    return saved
+
+
 def _tabpfn(kind: str, n_estimators: int, seed: int, device: str, **kw):
     from tabpfn import TabPFNClassifier, TabPFNRegressor
     from tabpfn.constants import ModelVersion
