@@ -16,3 +16,4 @@ video/*.mp4
 video/escenas/
 video/*.log
 video/log_grabacion*.txt
+!video/Video.mp4

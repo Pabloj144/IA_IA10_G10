@@ -1,1 +1,2 @@
 *.bat text eol=crlf
+video/Video.mp4 export-ignore
