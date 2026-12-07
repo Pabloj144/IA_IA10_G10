@@ -22,7 +22,10 @@ umbrales de la OMS 2021) en 12 estaciones de Quito y Cuenca, comparando:
 | Regresión logística | 0.713 | 0.702 | 0.678 | 0.629 | 0.396 |
 | Persistencia (sin IA) | 0.737 | 0.719 | 0.636 | 0.639 | – |
 
-Tablas completas en `results/`, figuras en `paper/figs/` y el artículo en `paper/IA_IA10_G10.pdf`.
+Tablas completas en `results/`, figuras en `paper/figs/` y el artículo en `paper/IA_IA10_G10.pdf`
+(versión editable: `paper/IA_IA10_G10.docx`).
+
+**Video de presentación (4:56, con subtítulos):** [`video/Video.mp4`](video/Video.mp4)
 
 ## Estructura
 
