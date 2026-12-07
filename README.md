@@ -25,7 +25,7 @@ umbrales de la OMS 2021) en 12 estaciones de Quito y Cuenca, comparando:
 Tablas completas en `results/`, figuras en `paper/figs/` y el artículo en `paper/IA_IA10_G10.pdf`
 (versión editable: `paper/IA_IA10_G10.docx`).
 
-**Video de presentación (4:56, con subtítulos):** [`video/Video.mp4`](video/Video.mp4)
+**Video de presentación (4:56, con subtítulos):** [ver en el navegador](https://pabloj144.github.io/IA_IA10_G10/video/Video.mp4) · archivo: [`video/Video.mp4`](video/Video.mp4)
 
 ## Estructura
 
