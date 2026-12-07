@@ -22,8 +22,7 @@ umbrales de la OMS 2021) en 12 estaciones de Quito y Cuenca, comparando:
 | Regresión logística | 0.713 | 0.702 | 0.678 | 0.629 | 0.396 |
 | Persistencia (sin IA) | 0.737 | 0.719 | 0.636 | 0.639 | – |
 
-Tablas completas en `results/`, figuras en `paper/figs/` y el artículo en `paper/IA_IA10_G10.pdf`
-(versión editable: `paper/IA_IA10_G10.docx`).
+Tablas completas en `results/`, figuras en `paper/figs/` y el artículo en `paper/IA_IA10_G10.pdf`.
 
 **Video de presentación (4:56, con subtítulos):** [ver en el navegador](https://pabloj144.github.io/IA_IA10_G10/video/Video.mp4) · archivo: [`video/Video.mp4`](video/Video.mp4)
 
@@ -38,12 +37,12 @@ src/thresholds.py    umbrales oficiales y clases
 src/prepare_data.py  limpieza y construcción de características (sin fuga de datos)
 src/models.py        TabPFN-R, TabPFN-C, regresión logística y persistencia
 src/experiment.py    búsqueda de hiperparámetros, entrenamiento, evaluación, figuras
-src/make_tables.py   genera las tablas LaTeX del artículo desde results/
+src/make_tables.py   genera las tablas del artículo (formato LaTeX) desde results/
 app/app.py           interfaz Streamlit
 models/              modelos entrenados (semilla 0)
 results/             métricas, matrices de confusión, IC bootstrap, log
-paper/               artículo LNCS (LaTeX), referencias y figuras
-video/               guion y subtítulos del video
+paper/               artículo LNCS en PDF y sus figuras
+video/               video de presentación (Video.mp4)
 ```
 
 ## Inicio rápido (Windows)
@@ -73,14 +72,11 @@ cd src
 
 # 3. Experimento completo (≈ 35 min en RTX 5070; en CPU varias horas)
 ..\.venv\Scripts\python experiment.py        # -> results/, paper/figs/, models/
-..\.venv\Scripts\python make_tables.py       # -> paper/tablas.tex
+..\.venv\Scripts\python make_tables.py       # -> paper/tablas.tex (tablas del artículo)
 cd ..
 
 # 4. Interfaz
 .venv\Scripts\streamlit run app/app.py       # abre http://localhost:8501
-
-# 5. Artículo (MiKTeX o Overleaf)
-cd paper; pdflatex IA_IA10_G10; bibtex IA_IA10_G10; pdflatex IA_IA10_G10; pdflatex IA_IA10_G10
 ```
 
 La primera vez TabPFN descarga los pesos de **TabPFN v2** desde Hugging Face (sin registro).

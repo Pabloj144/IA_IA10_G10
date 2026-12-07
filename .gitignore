@@ -17,3 +17,11 @@ video/escenas/
 video/*.log
 video/log_grabacion*.txt
 !video/Video.mp4
+
+# Archivos de trabajo que no se publican
+paper/*.docx
+paper/*.tex
+paper/*.bib
+video/*.py
+video/*.md
+video/*.srt
